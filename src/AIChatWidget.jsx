@@ -1,6 +1,17 @@
 import "./AIChatWidget.css";
 import React, { useEffect, useRef, useState } from "react";
 
+const cleanMessage = (text) => {
+  return text
+    .replace(/\\([*#._-])/g, "$1")
+    .replace(/\*+/g, "")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-]\s+/gm, "")
+    .replace(/\\\s*$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+};
+
 const AIChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -120,7 +131,11 @@ const AIChatWidget = () => {
                 <div className="message-avatar">DAI</div>
               )}
 
-              <div className="message-bubble">{chat.content}</div>
+              <div className="message-bubble">
+                {chat.role === "assistant"
+                  ? cleanMessage(chat.content)
+                  : chat.content}
+              </div>
             </div>
           ))}
 
